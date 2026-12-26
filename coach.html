@@ -21,14 +21,14 @@ button[aria-pressed=true]{background:#12181f;border-color:#12181f;color:#fff}
 .w{overflow-x:auto;background:#fff;border-radius:8px}table{border-collapse:separate;border-spacing:0;width:100%}
 th,td{text-align:left;padding:8px 6px;border-bottom:1px solid #c3cbd2;white-space:nowrap}th{font-size:14px;border-bottom:2px solid #12181f}
 .n{position:sticky;left:0;background:#fff;white-space:normal;min-width:120px;max-width:38vw;padding-left:12px}.n div,.m{color:#3c4650;font-size:15px}
-.c{font:600 20px 'Barlow Condensed',Arial,sans-serif;display:inline-block;padding:4px 7px;border:2.5px solid transparent;border-radius:19px}.c.top{border-color:#12181f}
+.c{font:600 20px 'Barlow Condensed',Arial,sans-serif;display:inline-block;padding:4px 7px;border:2.5px solid transparent;border-radius:19px}.c.top{border-color:#12181f}.c small{display:block;font:13px/1.1 Barlow,Arial,sans-serif;color:#3c4650}
 #s{font-weight:600}#s.old{background:#ffc531;color:#12181f;padding:6px 10px;border-radius:6px;display:inline-block}
 </style>
 </head>
 <body>
 <header><div id="meet"></div><h1 id="title">Shot put</h1><div id="s" role="status">Loading...</div></header>
 <main><div class="b" id="who" role="group" aria-label="Girls or boys"></div><div class="b" id="tabs" role="group" aria-label="Flight"></div><div class="w" id="w" tabindex="0" role="region" aria-label="Scoring sheet"></div><p id="note"></p>
-<p class="m">View only. Not official until the meet posts it. Circled: best attempt. X foul. TF time foul. – pass. r retired. Under: legal throw short of the minimum mark, not measured. NM no valid mark. DNS did not start. DQ disqualified. P under protest.</p><p class="m">2026.12.25.15.12.23.Shot Put Flight Sheet - Coach Page.v1.01.html</p></main>
+<p class="m">View only. Not official until the meet posts it. Circled: best attempt. X foul. TF time foul. – pass. r retired. Under: legal throw short of the minimum mark, not measured. NM no valid mark. DNS did not start. DQ disqualified. P under protest.</p><p class="m">2026.12.26.09.25.18.Shot Put Flight Sheet - Coach Page.v1.02.html</p></main>
 <script src="./config.js"></script>
 <script>
 {
@@ -41,10 +41,10 @@ th,td{text-align:left;padding:8px 6px;border-bottom:1px solid #c3cbd2;white-spac
     const d = data[g], T = d.tabs.find((t) => t.label === tab) || d.tabs[0]; tab = T.label;
     $('meet').textContent = [d.meet, d.practice ? 'practice, made-up names' : ''].filter(Boolean).join(' · '); $('title').textContent = d.event;
     pick($('who'), gs, g, (x) => { g = x; }); pick($('tabs'), d.tabs.map((t) => t.label), tab, (x) => { tab = x; });
-    const table = el('table'), hr = el('tr'), mark = (c) => { const td = el('td'); td.append(el('span', c[0], c[1] ? 'c top' : 'c')); return td; };
+    const table = el('table'), hr = el('tr'), mark = (c) => { const td = el('td'); const b = el('span', c[0], c[1] ? 'c top' : 'c'); if (c[2]) b.append(el('small', c[2])); td.append(b); return td; };
     ['Name / Team', 'Bib #', ...T.pre, ...(T.made ? ['Made the final'] : []), ...T.post, 'Best mark', T.placeHead].forEach((x, i) => { const th = el('th', x, i ? '' : 'n'); th.scope = 'col'; hr.append(th); });
     const head = el('thead'), body = el('tbody'); head.append(hr);
-    (T.rows || []).forEach((r) => { const tr = el('tr'), n = el('td', null, 'n'); n.append(el('strong', r.name), el('div', r.team)); tr.append(n, el('td', r.bib)); r.pre.forEach((c) => tr.append(mark(c))); if (T.made) tr.append(el('td', r.made)); (r.post || []).forEach((c) => tr.append(mark(c))); tr.append(mark([r.best, 0]), mark([r.place, 0])); body.append(tr); });
+    (T.rows || []).forEach((r) => { const tr = el('tr'), n = el('td', null, 'n'); n.append(el('strong', r.name), el('div', r.team)); tr.append(n, el('td', r.bib)); r.pre.forEach((c) => tr.append(mark(c))); if (T.made) tr.append(el('td', r.made)); (r.post || []).forEach((c) => tr.append(mark(c))); tr.append(mark([r.best, 0, r.best2]), mark([r.place, 0])); body.append(tr); });
     table.append(head, body); const left = $('w').scrollLeft; $('w').replaceChildren(table); $('w').scrollLeft = left; $('note').textContent = T.note || '';
   };
   const time = (t) => new Date(t).toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' });
