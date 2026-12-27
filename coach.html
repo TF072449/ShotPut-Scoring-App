@@ -28,7 +28,7 @@ th,td{text-align:left;padding:8px 6px;border-bottom:1px solid #c3cbd2;white-spac
 <body>
 <header><div id="meet"></div><h1 id="title">Shot put</h1><div id="s" role="status">Loading...</div></header>
 <main><div class="b" id="who" role="group" aria-label="Girls or boys"></div><div class="b" id="tabs" role="group" aria-label="Flight"></div><div class="w" id="w" tabindex="0" role="region" aria-label="Scoring sheet"></div><p id="note"></p>
-<p class="m">View only. Not official until the meet posts it. Circled: best attempt. X foul. X with ff forfeited. TF time foul. – pass. r retired from competition. Under: legal throw short of the minimum mark, not measured. NM no valid trial recorded. DNS did not start. DQ disqualified. P under protest.</p><p class="m">2026.12.27.10.50.52.Shot Put Flight Sheet - Coach Page.v1.35.html</p></main>
+<p class="m">View only. Not official until the meet posts it. Circled: best attempt. X foul. X with ff forfeited. TF time foul. – pass. r retired from competition. Under: legal throw short of the minimum mark, not measured. NM no valid trial recorded. DNS did not start. DQ disqualified. P under protest.</p><p class="m">2026.12.27.11.01.20.Shot Put Flight Sheet - Coach Page.v1.36.html</p></main>
 <script src="./config.js"></script>
 <script>
 {
@@ -48,7 +48,7 @@ th,td{text-align:left;padding:8px 6px;border-bottom:1px solid #c3cbd2;white-spac
     table.append(head, body); const left = $('w').scrollLeft; $('w').replaceChildren(table); $('w').scrollLeft = left; $('note').textContent = T.note || '';
   };
   const time = (t) => new Date(t).toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' });
-  const state = () => { const s = $('s'), late = got && Date.now() - got > 45000; s.className = late ? 'old' : ''; if (got) s.textContent = late ? 'No connection. Showing results from ' + time(got) : data ? 'Last mark sent ' + time(at) : 'The results are not being shared right now.'; };
+  const state = () => { const s = $('s'), late = got && Date.now() - got > 45000; s.className = late ? 'old' : ''; if (got) s.textContent = late ? 'No connection. Showing results from ' + time(got) : data ? 'Last mark sent ' + time(at) : 'No results right now. They show here by themselves once the event is under way.'; };
   const get = async (p) => { const c = new AbortController(), t = setTimeout(() => c.abort(), 12000); try { const r = await fetch(base + p + '.json', { signal: c.signal, cache: 'no-store' }); if (!r.ok) throw r.status; return await r.json(); } finally { clearTimeout(t); } };
   const loop = async () => {
     if (document.visibilityState === 'visible') try {
