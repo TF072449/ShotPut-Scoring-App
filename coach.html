@@ -22,13 +22,13 @@ button[aria-pressed=true]{background:#12181f;border-color:#12181f;color:#fff}
 th,td{text-align:left;padding:8px 3px;border-bottom:1px solid #c3cbd2;white-space:nowrap}th{white-space:normal;line-height:1.15;vertical-align:bottom;font-size:14px;border-bottom:2px solid #12181f}
 .n{position:sticky;left:0;background:#fff;white-space:normal;min-width:104px;max-width:min(38vw,170px);padding-left:12px;z-index:1}.n div,.m{color:#3c4650;font-size:15px}
 .c{font:600 20px 'Barlow Condensed',Arial,sans-serif;display:inline-block;padding:4px 3px;border:2.5px solid transparent;border-radius:19px}.c.top{border-color:#12181f}.c small{display:block;font:13px/1.1 Barlow,Arial,sans-serif;color:#3c4650}
-#more{margin-bottom:12px}#more[hidden]{display:none}#s{font-weight:600}#s.old{background:#ffc531;color:#12181f;padding:6px 10px;border-radius:6px;display:inline-block}
+tr.x td{color:#59636d}tr.x td:not(.n){position:relative}tr.x td::after{content:'';position:absolute;left:0;right:0;top:50%;border-top:2px solid #12181f}tr.x td:nth-last-child(2) .c{position:relative;z-index:1;background:#fff;color:#12181f}#more{margin-bottom:12px}#more[hidden]{display:none}#s{font-weight:600}#s.old{background:#ffc531;color:#12181f;padding:6px 10px;border-radius:6px;display:inline-block}
 </style>
 </head>
 <body>
 <header><div id="meet"></div><h1 id="title">Shot put</h1><div id="s" role="status">Loading...</div></header>
 <main><div class="b" id="who" role="group" aria-label="Girls or boys"></div><div class="b" id="tabs" role="group" aria-label="Flight"></div><button id="more" hidden>Show last columns</button><div class="w" id="w" tabindex="0" role="region" aria-label="Scoring sheet"></div><p id="note"></p>
-<p class="m">View only. Not official until the meet posts it. Circled: best attempt. X foul. X with ff forfeited. TF time foul. – pass. r retired from competition. Under: legal throw short of the minimum mark, not measured. NM no valid trial recorded. DNS did not start. DQ disqualified. P under protest.</p><p class="m">2026.12.28.16.25.07.Shot Put Flight Sheet - Coach Page.v1.38.html</p></main>
+<p class="m">View only. Not official until the meet posts it. Circled: best attempt. X foul. X with ff forfeited. TF time foul. – pass. r retired from competition. Under: legal throw short of the minimum mark, not measured. NM no valid trial recorded. DNS did not start. SCR scratched. DQ disqualified. P under protest.</p><p class="m">2026.12.29.04.48.37.Shot Put Flight Sheet - Coach Page.v1.39.html</p></main>
 <script src="./config.js"></script>
 <script>
 {
@@ -47,7 +47,7 @@ th,td{text-align:left;padding:8px 3px;border-bottom:1px solid #c3cbd2;white-spac
     const table = el('table'), hr = el('tr'), mark = (c) => { const td = el('td'); const b = el('span', c[0], c[1] ? 'c top' : 'c'); if (c[2]) b.append(el('small', c[2])); td.append(b); return td; };
     ['Name / Team', 'Bib #', ...T.pre, ...(T.made ? ['Made the final'] : []), ...T.post, 'Best mark', T.placeHead].forEach((x, i) => { const th = el('th', x, i ? '' : 'n'); th.scope = 'col'; hr.append(th); });
     const head = el('thead'), body = el('tbody'); head.append(hr);
-    (T.rows || []).forEach((r) => { const tr = el('tr'), n = el('td', null, 'n'); n.append(el('strong', r.name), el('div', r.team)); tr.append(n, el('td', r.bib)); r.pre.forEach((c) => tr.append(mark(c))); if (T.made) tr.append(el('td', r.made)); (r.post || []).forEach((c) => tr.append(mark(c))); tr.append(mark([r.best, 0, r.best2]), mark([r.place, 0])); body.append(tr); });
+    (T.rows || []).forEach((r) => { const tr = el('tr', null, r.x ? 'x' : ''), n = el('td', null, 'n'); n.append(el('strong', r.name), el('div', r.team)); tr.append(n, el('td', r.bib)); r.pre.forEach((c) => tr.append(mark(c))); if (T.made) tr.append(el('td', r.made)); (r.post || []).forEach((c) => tr.append(mark(c))); tr.append(mark([r.best, 0, r.best2]), mark([r.place, 0])); body.append(tr); });
     table.append(head, body); const left = $('w').scrollLeft; $('w').replaceChildren(table); $('w').scrollLeft = left; more(); $('note').textContent = T.note || '';
   };
   const time = (t) => new Date(t).toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' });
