@@ -22,15 +22,15 @@ button[aria-pressed=true]{background:#12181f;border-color:#12181f;color:#fff}
 th,td{text-align:left;padding:8px 3px;border-bottom:1px solid #c3cbd2;white-space:nowrap}th{white-space:normal;line-height:1.15;vertical-align:bottom;font-size:14px;border-bottom:2px solid #12181f}
 .n{position:sticky;left:0;background:#fff;white-space:normal;min-width:104px;max-width:min(38vw,170px);padding-left:12px;z-index:1}.n div,.m{color:#3c4650;font-size:15px}
 .c{font:600 20px 'Barlow Condensed',Arial,sans-serif;display:inline-block;padding:4px 3px;border:2.5px solid transparent;border-radius:19px}.c.top{border-color:#12181f}.c small{display:block;font:13px/1.1 Barlow,Arial,sans-serif;color:#3c4650}.c small.f{font-weight:600;color:#12181f}
-tr.x td{color:#59636d}tr.x td:not(.n){position:relative}tr.x td::after{content:'';position:absolute;left:0;right:0;top:50%;border-top:2px solid #12181f}tr.x td:nth-last-child(2) .c{position:relative;z-index:1;background:#fff;color:#12181f}#more{margin-bottom:12px}#more[hidden]{display:none}#s{font-weight:600}#s.old{background:#ffc531;color:#12181f;padding:6px 10px;border-radius:6px;display:inline-block}
+tr.x td{color:#59636d}tr.x td:not(.n){position:relative}tr.x td::after{content:'';position:absolute;left:0;right:0;top:50%;border-top:2px solid #12181f}tr.x td:nth-last-child(2) .c{position:relative;z-index:1;background:#fff;color:#12181f}#un{margin:0 0 12px;background:#ffe1dc;border-left:6px solid #a3241a;border-radius:6px;padding:10px 14px;font-size:18px;font-weight:700}#un[hidden]{display:none}#more{margin-bottom:12px}#more[hidden]{display:none}#s{font-weight:600}#s.old{background:#ffc531;color:#12181f;padding:6px 10px;border-radius:6px;display:inline-block}
 .cup{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.cup>div{background:#fff;border:1.5px solid #c3cbd2;border-radius:8px;padding:8px 10px;min-width:0}.cup>div.now{background:#ffc531;border-color:#12181f}.cup span,.cup small{display:block;font-size:14px;line-height:1.25}.cup span{font-weight:600}.cup strong{display:block;font-size:19px;line-height:1.15;overflow-wrap:anywhere;margin:2px 0}
 #up>div:last-child{margin-bottom:12px}.ool{background:#fff;border:1.5px solid #c3cbd2;border-radius:8px;padding:8px 10px;margin-top:8px}
 </style>
 </head>
 <body>
 <header><div id="meet"></div><h1 id="title">Shot put</h1><div id="s" role="status">Loading...</div></header>
-<main><div class="b" id="who" role="group" aria-label="Girls or boys"></div><div class="b" id="tabs" role="group" aria-label="Flight"></div><div id="up"></div><button id="more" hidden>Show last columns</button><div class="w" id="w" tabindex="0" role="region" aria-label="Scoring sheet"></div><p id="note"></p>
-<p class="m">View only. Not official until the meet posts it. Circled: best attempt. X foul. X with ff forfeited. TF time foul. – pass. r retired from competition. Under: legal throw short of the minimum mark, not measured. NM no valid trial recorded: the result for an athlete who took part and has no valid mark. DNS did not start. DQ disqualified. Line through the row: scratched (scored as DNS) or disqualified. P under protest.<span id="q" hidden> Q qualified by standard. q qualified without standard. qD advanced by draw.</span><span id="r" hidden> qR advanced, or protest upheld, by the Referee. qJ advanced, or protest upheld, by the Jury of Appeal.</span></p><p class="m">2026.12.31.19.26.58.Shot Put Flight Sheet - Coach Page.v1.66.html</p></main>
+<main><p id="un" role="status" hidden></p><div class="b" id="who" role="group" aria-label="Girls or boys"></div><div class="b" id="tabs" role="group" aria-label="Flight"></div><div id="up"></div><button id="more" hidden>Show last columns</button><div class="w" id="w" tabindex="0" role="region" aria-label="Scoring sheet"></div><p id="note"></p>
+<p class="m">View only. Not official until the meet posts it. Circled: best attempt. X foul. X with ff forfeited. TF time foul. – pass. r retired from competition. Under: legal throw short of the minimum mark, not measured. NM no valid trial recorded: the result for an athlete who took part and has no valid mark. DNS did not start. DQ disqualified. Line through the row: scratched (scored as DNS) or disqualified. P under protest.<span id="q" hidden> Q qualified by standard. q qualified without standard. qD advanced by draw.</span><span id="r" hidden> qR advanced, or protest upheld, by the Referee. qJ advanced, or protest upheld, by the Jury of Appeal.</span></p><p class="m">2026.12.31.19.31.55.Shot Put Flight Sheet - Coach Page.v1.67.html</p></main>
 <script src="./config.js"></script>
 <script>
 {
@@ -44,7 +44,7 @@ tr.x td{color:#59636d}tr.x td:not(.n){position:relative}tr.x td::after{content:'
   const draw = () => {
     const gs = ['Girls', 'Boys'].filter((x) => data[x]); if (!gs.length) return; if (!gs.includes(g)) g = gs[0];
     const d = data[g], T = d.tabs.find((t) => t.label === tab) || d.tabs[0]; tab = T.label; $('q').hidden = !d.tabs.some((t) => t.label === 'Qualifying'); $('r').hidden = $('q').hidden && !d.tabs.some((t) => (t.rows || []).some((r) => /, q/.test(r.made) || [...(r.pre || []), ...(r.post || [])].some((c) => /^q[RJ] /.test(c[0]))));
-    $('meet').textContent = [d.meet, d.practice ? 'practice, made-up names' : ''].filter(Boolean).join(' · '); $('title').textContent = d.event;
+    $('meet').textContent = [d.meet, d.practice ? 'practice, made-up names' : ''].filter(Boolean).join(' · '); $('title').textContent = d.event; $('un').textContent = d.unoff || ''; $('un').hidden = !d.unoff;
     pick($('who'), gs, g, (x) => { g = x; }); pick($('tabs'), d.tabs.map((t) => t.label), tab, (x) => { tab = x; });
     // Who throws now and next, and the out of order list. Only while that flight or final is under way.
     const N = T.next, up = el('div', null, 'cup'); $('up').replaceChildren();
@@ -62,7 +62,7 @@ tr.x td{color:#59636d}tr.x td:not(.n){position:relative}tr.x td::after{content:'
   const loop = async () => {
     if (document.visibilityState === 'visible') try {
       const v = await get('/rev');
-      if (v === null) { data = null; rev = null; $('w').replaceChildren(); $('up').replaceChildren(); more(); $('tabs').replaceChildren(); $('who').replaceChildren(); $('note').textContent = ''; got = Date.now(); }
+      if (v === null) { data = null; rev = null; $('w').replaceChildren(); $('up').replaceChildren(); more(); $('tabs').replaceChildren(); $('who').replaceChildren(); $('note').textContent = ''; $('un').hidden = true; got = Date.now(); }
       else if (v !== rev) { const all = await get(''); if (all) { data = {}; ['Girls', 'Boys'].forEach((x) => { if (all[x]) data[x] = JSON.parse(all[x]); }); at = all.at; rev = all.rev; got = Date.now(); draw(); } }
       else got = Date.now();
     } catch (e) { if (!got) $('s').textContent = 'No connection yet. Trying again.'; }
